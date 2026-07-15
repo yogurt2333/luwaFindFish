@@ -1,0 +1,70 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">MVP 示例链路</view>
+    <view class="title">路亚标点研判</view>
+    <view class="subtitle">选择 1×1 公里分析区域，查看后端返回的示例地图结构候选点。</view>
+  </view>
+
+  <view class="service-row">
+    <view>
+      <view class="section-label">后端状态</view>
+      <view class="status {{serviceHealthy ? 'status--ok' : ''}}">{{serviceStatus}}</view>
+    </view>
+    <button class="button button--ghost" size="mini" bindtap="checkHealth">检查服务</button>
+  </view>
+
+  <map
+    class="map"
+    latitude="{{mapCenter.latitude}}"
+    longitude="{{mapCenter.longitude}}"
+    scale="15"
+    markers="{{markers}}"
+    show-location="false"
+    bindmarkertap="onMarkerTap"
+  ></map>
+
+  <view class="action-row">
+    <button class="button button--secondary" bindtap="selectExampleRegion">选择示例区域</button>
+    <button class="button button--primary" loading="{{analyzing}}" disabled="{{!regionSelected || analyzing}}" bindtap="analyze">
+      发起示例分析
+    </button>
+  </view>
+
+  <view wx:if="{{candidates.length}}" class="results">
+    <view class="section-title">优先候选点</view>
+    <view class="candidate-list">
+      <view
+        wx:for="{{candidates}}"
+        wx:key="id"
+        class="candidate-chip {{selectedCandidate.id === item.id ? 'candidate-chip--active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onCandidateTap"
+      >
+        <text class="candidate-rank">{{index + 1}}</text>
+        <text>{{item.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{selectedCandidate}}" class="result-card">
+    <view class="card-head">
+      <view>
+        <view class="section-label">可见结构候选点</view>
+        <view class="card-title">{{selectedCandidate.title}}</view>
+      </view>
+      <view class="score">
+        <text class="score-number">{{selectedCandidate.score}}</text>
+        <text class="score-level">{{selectedCandidate.level}}</text>
+      </view>
+    </view>
+    <view class="meta">结构：{{selectedCandidate.structure}}</view>
+    <view class="evidence">{{selectedCandidate.evidence}}</view>
+    <view class="summary">{{selectedCandidate.summary}}</view>
+  </view>
+
+  <view wx:if="{{disclaimer}}" class="notice">
+    <view class="notice-title">使用提示</view>
+    <view>{{disclaimer}}</view>
+    <view class="generated-at">生成时间：{{generatedAt}}</view>
+  </view>
+</view>

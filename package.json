@@ -1,0 +1,28 @@
+{
+  "name": "luwa-find-fish",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc -b && node scripts/build-miniprogram.mjs",
+    "build:api": "tsc -b packages/contracts apps/api",
+    "build:miniprogram": "tsc -b packages/contracts apps/miniprogram && node scripts/build-miniprogram.mjs",
+    "check": "tsc -b --pretty false",
+    "clean": "node scripts/clean.mjs",
+    "dev:api": "npm run build:api && node --env-file-if-exists=apps/api/.env --watch apps/api/dist/server.js",
+    "start:api": "node --env-file-if-exists=apps/api/.env apps/api/dist/server.js",
+    "test": "npm run build && node --test --test-isolation=none apps/api/dist/app.test.js",
+    "ci": "npm run check && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "miniprogram-api-typings": "^4.0.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

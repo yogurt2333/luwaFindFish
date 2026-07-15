@@ -1,0 +1,14 @@
+{
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "apps/miniprogram/dist/",
+  "projectname": "luwa-find-fish",
+  "description": "路亚标点研判 MVP",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "urlCheck": false
+  }
+}
